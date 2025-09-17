@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import "./LandingPage.css"; // This line imports the styles
-// ...rest of your code
+
 // A simple utility to check if an element is in view for scroll-reveal effects.
 const useOnScreen = (ref, rootMargin = '0px') => {
   const [isIntersecting, setIntersecting] = useState(false);
@@ -28,7 +27,7 @@ const useOnScreen = (ref, rootMargin = '0px') => {
 
 // Component to handle the scroll-reveal animation
 const AnimatedDiv = ({ children, className = '', animation = 'fade-in-up' }) => {
-  const ref = React.useRef();
+  const ref = useRef();
   const isVisible = useOnScreen(ref, '-100px'); // Trigger 100px before it's fully on screen
 
   return (
@@ -43,7 +42,7 @@ const AnimatedDiv = ({ children, className = '', animation = 'fade-in-up' }) => 
   );
 };
 
-export default function LandingPage() {
+export default function CreatorBoostAI() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
@@ -72,10 +71,73 @@ export default function LandingPage() {
   }
 
   function checkoutPlan(plan) {
-    window.location.href = `/api/checkout?plan=${plan}`;
+    // This is a placeholder for a real checkout process
+    // In a real app, this would redirect to a payment page
+    console.log(`Checking out plan: ${plan}`);
+    // For this example, we'll just show a message.
+    setMessage({ type: "success", text: `Redirecting to checkout for the ${plan} plan!` });
   }
 
   return (
+    <>
+    <style>
+      {`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInBottom {
+          from { opacity: 0; transform: translateY(-20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+          from { opacity: 0; transform: scale(0.95); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+
+        .animate-fade-in {
+          animation: fadeIn 0.7s forwards;
+        }
+
+        .animate-fade-in-up {
+          animation: fadeInUp 0.7s forwards;
+        }
+
+        .animate-fade-in-bottom {
+          animation: fadeInBottom 0.7s forwards;
+        }
+
+        .animate-zoom-in {
+          animation: zoomIn 0.7s forwards;
+        }
+      `}
+    </style>
     <div className="min-h-screen bg-gray-950 text-gray-200 antialiased font-sans overflow-x-hidden relative">
       {/* Background Gradients: Dynamic, flowing background gradients */}
       <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
@@ -89,7 +151,7 @@ export default function LandingPage() {
           <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-pink-500 rounded-full flex items-center justify-center font-bold text-white shadow-lg text-xl">CB</div>
           <div>
             <h1 className="font-extrabold text-lg md:text-xl text-white tracking-wide">CreatorBoostAI</h1>
-            <p className="text-xs text-gray-400 opacity-80">AI tools for faster Hindi/English content</p>
+            <p className="text-xs text-gray-400 opacity-80">AI copilot + growth engine for creators</p>
           </div>
         </div>
         <nav className="flex items-center gap-6">
@@ -115,21 +177,21 @@ export default function LandingPage() {
       <section className="relative z-10 text-center max-w-7xl mx-auto px-6 py-28 md:py-36 flex flex-col items-center justify-center">
         <AnimatedDiv>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-400">
-            Create viral YouTube scripts & thumbnails — in Hindi or English, in 60s.
+            Create, grow, and monetize your content with AI.
           </h2>
         </AnimatedDiv>
         <AnimatedDiv animation="fade-in-up" className="mt-6">
           <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 opacity-90">
-            Write, edit, and publish faster. Productize your content workflow with AI templates made for Indian creators.
+            The all-in-one AI platform for Indian creators, influencers, and startups. Automate your workflow, boost your growth, and increase your earnings.
           </p>
         </AnimatedDiv>
         <AnimatedDiv animation="fade-in-up" className="mt-10">
           <div className="flex flex-wrap justify-center gap-4">
-            <button onClick={() => checkoutPlan('starter')} className="px-9 py-4 bg-gradient-to-r from-yellow-400 to-pink-500 text-gray-900 rounded-full font-bold shadow-xl hover:scale-105 transition-transform duration-300 transform-gpu hover:shadow-2xl">
+            <button onClick={() => checkoutPlan('pro')} className="px-9 py-4 bg-gradient-to-r from-yellow-400 to-pink-500 text-gray-900 rounded-full font-bold shadow-xl hover:scale-105 transition-transform duration-300 transform-gpu hover:shadow-2xl">
               Start 7-day Free Trial
             </button>
             <a href="#features" className="px-9 py-4 border border-gray-600 rounded-full text-gray-300 font-medium hover:bg-gray-800 transition duration-300 transform hover:-translate-y-0.5">
-              See Features
+              Explore Features
             </a>
           </div>
         </AnimatedDiv>
@@ -155,7 +217,7 @@ export default function LandingPage() {
           )}
         </AnimatedDiv>
         <AnimatedDiv animation="fade-in-up" className="mt-8 text-sm text-gray-500 opacity-70">
-          Trusted by students, creators, and college teams • No credit card required for trial
+          Made for creators, by creators • No credit card required for trial
         </AnimatedDiv>
       </section>
 
@@ -182,7 +244,7 @@ export default function LandingPage() {
                 Learn More
               </button>
               <button className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-600 text-white rounded-full text-sm font-semibold hover:from-purple-600 hover:to-pink-700 transition-all" onClick={() => checkoutPlan('pro')}>
-                Try Editor
+                Try Creator Studio
               </button>
             </div>
           </div>
@@ -192,31 +254,31 @@ export default function LandingPage() {
       {/* Features */}
       <section id="features" className="max-w-7xl mx-auto px-6 py-20">
         <AnimatedDiv animation="fade-in-up">
-          <h3 className="text-3xl md:text-4xl font-bold text-center">What CreatorBoostAI does</h3>
+          <h3 className="text-3xl md:text-4xl font-bold text-center">Your all-in-one AI growth engine</h3>
         </AnimatedDiv>
         <AnimatedDiv animation="fade-in-up" className="mt-2">
-          <p className="text-gray-400 text-lg text-center">Tools designed for Indian creators and student founders.</p>
+          <p className="text-gray-400 text-lg text-center">From content ideation to monetization, we’ve got you covered.</p>
         </AnimatedDiv>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
           <AnimatedDiv animation="fade-in-bottom">
             <FeatureCard
-              title="Script Generator"
-              desc="Hinglish & English scripts with ready-made hooks, timestamps, and CTA. Boost engagement effortlessly."
-              icon="⚡"
+              title="AI Content Studio"
+              desc="Generate scripts, natural voiceovers, and auto-captions for YouTube, Instagram, and more. Supports Hinglish."
+              icon="🤖"
             />
           </AnimatedDiv>
           <AnimatedDiv animation="fade-in-bottom">
             <FeatureCard
-              title="Thumbnail Creator"
-              desc="Auto-suggest thumbnails + headline combos proven to improve CTR. Grab attention instantly."
-              icon="🎨"
+              title="Growth & Analytics"
+              desc="Get AI-driven insights on your audience, competitor performance, and trending topics to scale faster."
+              icon="📈"
             />
           </AnimatedDiv>
           <AnimatedDiv animation="fade-in-bottom">
             <FeatureCard
-              title="Social Repurposer"
-              desc="Turn one video into captions, shorts, and shorts titles in one click. Maximize your reach."
-              icon="🔄"
+              title="Monetization Hub"
+              desc="Connect with brands for sponsorships, sell digital products, and manage memberships—all in one place."
+              icon="💸"
             />
           </AnimatedDiv>
         </div>
@@ -229,14 +291,14 @@ export default function LandingPage() {
             <h3 className="text-3xl md:text-4xl font-bold text-center">Pricing</h3>
           </AnimatedDiv>
           <AnimatedDiv animation="fade-in-up" className="mt-2">
-            <p className="text-gray-400 text-lg text-center">Simple plans — scale as you grow.</p>
+            <p className="text-gray-400 text-lg text-center">Simple plans—scale as you grow. No credit card required for your free trial.</p>
           </AnimatedDiv>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
             <AnimatedDiv animation="fade-in-bottom">
               <PricingCard
                 name="Starter"
                 price="₹199/mo"
-                bullets={["30 scripts / mo", "7-day free trial", "Email support"]}
+                bullets={["15 AI video credits/mo", "Access to AI Script Writer", "7-day free trial", "Email support"]}
                 onSelect={() => checkoutPlan('starter')}
               />
             </AnimatedDiv>
@@ -244,7 +306,7 @@ export default function LandingPage() {
               <PricingCard
                 name="Pro"
                 price="₹499/mo"
-                bullets={["100 scripts / mo", "Thumbnails + Exports", "Priority support"]}
+                bullets={["60 AI video credits/mo", "AI Content Studio suite", "Full Growth Analytics", "Sponsorship Marketplace access", "Priority support"]}
                 featured
                 onSelect={() => checkoutPlan('pro')}
               />
@@ -253,7 +315,7 @@ export default function LandingPage() {
               <PricingCard
                 name="Team"
                 price="₹999/mo"
-                bullets={["Unlimited for 3 members", "CSV exports", "Team management"]}
+                bullets={["Unlimited video credits", "All Pro features included", "Team management for 3 members", "Shared analytics dashboard", "Dedicated account manager"]}
                 onSelect={() => checkoutPlan('team')}
               />
             </AnimatedDiv>
@@ -279,13 +341,13 @@ export default function LandingPage() {
           <AnimatedDiv animation="fade-in-bottom">
             <Testimonial
               name="Sana, EdTech Creator"
-              text="The scripts are incredibly punchy, and the Hinglish localization is always on point. My audience loves it!"
+              text="The AI scripts are incredibly punchy, and the Hinglish localization is always on point. My audience loves it!"
             />
           </AnimatedDiv>
           <AnimatedDiv animation="fade-in-bottom">
             <Testimonial
               name="Ankit, Campus Founder"
-              text="Our team now ships 2 high-quality videos every week with half the effort. It's a game-changer for content strategy."
+              text="Our team now ships 2 high-quality videos every week with half the effort. It's a game-changer for our content strategy."
             />
           </AnimatedDiv>
         </div>
@@ -321,6 +383,7 @@ export default function LandingPage() {
         </div>
       </footer>
     </div>
+    </>
   );
 }
 
